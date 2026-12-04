@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Si Balam - Puti dan Rimbo Kaki Bukik</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #102b20;
+      color: white;
+      font-family: Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 16px;
+    }
+    h2 { text-align: center; font-size: 20px; }
+    video {
+      width: 100%;
+      max-width: 850px;
+      border-radius: 12px;
+      background: black;
+    }
+    button {
+      margin-top: 16px;
+      padding: 15px 24px;
+      font-size: 17px;
+      border: none;
+      border-radius: 12px;
+      background: #f5c86b;
+      color: #172319;
+      cursor: pointer;
+    }
+    #status { font-size: 14px; text-align: center; }
+  </style>
+</head>
+<body>
+  <h2>Si Balam - Puti dan Rimbo Kaki Bukik</h2>
+
+  <video id="video" playsinline webkit-playsinline
+         preload="auto" controls>
+    <source src="Si_Balam_Titik_AR_4_Final_20_Detik.mp4"
+            type="video/mp4">
+    Browser Anda tidak mendukung video.
+  </video>
+
+  <button id="playBtn" onclick="putarDenganSuara()"
+          style="display:none">
+    ▶ Putar dengan Suara
+  </button>
+  <p id="status"></p>
+
+  <script>
+    const video = document.getElementById("video");
+    const tombol = document.getElementById("playBtn");
+    const status = document.getElementById("status");
+
+    async function mulaiOtomatis() {
+      try {
+        // Coba memutar langsung dengan suara.
+        video.muted = false;
+        await video.play();
+        status.textContent = "";
+      } catch (error) {
+        try {
+          // Alternatif jika browser memblokir suara.
+          video.muted = true;
+          await video.play();
+          status.textContent =
+            "Video berjalan. Ketuk tombol untuk mengaktifkan suara.";
+          tombol.style.display = "block";
+        } catch (error2) {
+          status.textContent =
+            "Ketuk tombol untuk memulai video.";
+          tombol.style.display = "block";
+        }
+      }
+    }
+
+    async function putarDenganSuara() {
+      video.muted = false;
+      try {
+        await video.play();
+        tombol.style.display = "none";
+        status.textContent = "";
+      } catch (error) {
+        status.textContent =
+          "Gunakan tombol Play pada video untuk memulai.";
+      }
+    }
+
+    window.addEventListener("load", mulaiOtomatis);
+  </script>
+</body>
+</html>
